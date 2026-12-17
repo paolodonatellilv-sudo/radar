@@ -1,12 +1,23 @@
 {
-  "short_name": "Radar",
   "name": "Radar",
-  "icons": [{
-    "src": "icon.png",
-    "type": "image/png",
-    "sizes": "192x192"
-  }],
-  "start_url": "./", "display": "standalone",
+  "short_name": "Radar",
+  "description": "Le 10 repo che stanno esplodendo su GitHub questa settimana",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "icon.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
   "background_color": "#07070a",
   "theme_color": "#07070a"
 }

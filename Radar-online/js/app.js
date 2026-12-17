@@ -21,6 +21,7 @@ let totale = 0; // quante card ci sono in "Scopri"
 let tabAttiva = "scopri";
 let posizioneScopri = 0; // dove ero rimasto in "Scopri"
 let dettaglioId = null; // repo aperta nel dettaglio (in "Salvate")
+let ultimoCaricamento = 0; // ultima volta che ho chiesto le repo a GitHub (in millisecondi)
 
 // ---------- Memoria del telefono (localStorage) ----------
 
@@ -332,6 +333,7 @@ function impostaStato(tipo, quando) {
 }
 
 async function carica() {
+  ultimoCaricamento = Date.now();
   bottoneRicarica.disabled = true;
   bottoneRicarica.classList.add("gira");
   try {
@@ -364,6 +366,20 @@ async function carica() {
 }
 
 // ---------- Scheda "Salvate": lista e dettaglio ----------
+
+// Aprire il dettaglio aggiunge un "passo" alla cronologia: cosi il tasto indietro
+// di Android torna alla lista invece di chiudere l'app.
+function apriDettaglio(id) {
+  dettaglioId = id;
+  history.pushState({ radar: "dettaglio" }, "");
+  disegnaSalvate();
+}
+
+// Chiude il dettaglio (chi la chiama poi ridisegna la lista) e toglie quel passo dalla cronologia.
+function chiudiDettaglio() {
+  dettaglioId = null;
+  if (history.state && history.state.radar === "dettaglio") history.back();
+}
 
 function disegnaSalvate() {
   vistaSalvate.textContent = "";
@@ -404,10 +420,7 @@ function disegnaSalvate() {
     const testo = el("span", "riga-testo");
     testo.append(alto, desc);
     riga.append(avatar, testo);
-    riga.addEventListener("click", () => {
-      dettaglioId = r.id;
-      disegnaSalvate();
-    });
+    riga.addEventListener("click", () => apriDettaglio(r.id));
     lista.append(riga);
   });
   vistaSalvate.append(lista);
@@ -420,7 +433,7 @@ function disegnaDettaglio(r) {
   const indietro = el("button", "indietro", "‹ Salvate");
   indietro.type = "button";
   indietro.addEventListener("click", () => {
-    dettaglioId = null;
+    chiudiDettaglio();
     disegnaSalvate();
   });
 
@@ -428,7 +441,7 @@ function disegnaDettaglio(r) {
     salvate = salvate.filter((x) => x.id !== r.id);
     scrivi(CHIAVE_SALVATE, salvate);
     aggiornaNumero();
-    dettaglioId = null;
+    chiudiDettaglio();
     disegnaSalvate();
   });
 
@@ -446,6 +459,7 @@ function aggiornaCuori() {
 
 function vaiA(tab) {
   if (tabAttiva === "scopri") posizioneScopri = feed.scrollTop;
+  if (dettaglioId) chiudiDettaglio();
   tabAttiva = tab;
   document.body.dataset.tab = tab;
   feed.hidden = tab !== "scopri";
@@ -454,8 +468,7 @@ function vaiA(tab) {
   tabSalvate.setAttribute("aria-selected", tab === "salvate");
 
   if (tab === "salvate") {
-    dettaglioId = null; // toccare "Salvate" porta sempre alla lista
-    disegnaSalvate();
+    disegnaSalvate(); // toccare "Salvate" porta sempre alla lista
   } else {
     aggiornaCuori();
     feed.scrollTop = posizioneScopri;
@@ -469,3 +482,29 @@ bottoneRicarica.addEventListener("click", carica);
 document.body.dataset.tab = "scopri";
 aggiornaNumero();
 carica();
+
+// Tasto "indietro" di Android: dal dettaglio torna alla lista.
+history.replaceState(null, "");
+window.addEventListener("popstate", () => {
+  if (dettaglioId) {
+    dettaglioId = null;
+    disegnaSalvate();
+  }
+});
+
+// Quando torni nell'app dopo mezz'ora o piu, ricarica le repo da sola.
+const RICARICA_DOPO = 30 * 60 * 1000;
+document.addEventListener("visibilitychange", () => {
+  if (
+    document.visibilityState === "visible" &&
+    !bottoneRicarica.disabled &&
+    Date.now() - ultimoCaricamento > RICARICA_DOPO
+  ) {
+    carica();
+  }
+});
+
+// Fa aprire l'app anche senza internet (vedi sw.js).
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
