@@ -1,0 +1,753 @@
+/*! HTML5 Boilerplate v9.0.1 | MIT License | https://html5boilerplate.com/ */
+
+/* main.css 3.0.0 | MIT License | https://github.com/h5bp/main.css#readme */
+/*
+ * What follows is the result of much research on cross-browser styling.
+ * Credit left inline and big thanks to Nicolas Gallagher, Jonathan Neal,
+ * Kroc Camen, and the H5BP dev community and team.
+ */
+
+/* ==========================================================================
+   Base styles: opinionated defaults
+   ========================================================================== */
+
+html {
+  color: #222;
+  font-size: 1em;
+  line-height: 1.4;
+}
+
+/*
+ * Remove text-shadow in selection highlight:
+ * https://twitter.com/miketaylr/status/12228805301
+ *
+ * Customize the background color to match your design.
+ */
+
+::-moz-selection {
+  background: #b3d4fc;
+  text-shadow: none;
+}
+
+::selection {
+  background: #b3d4fc;
+  text-shadow: none;
+}
+
+/*
+ * A better looking default horizontal rule
+ */
+
+hr {
+  display: block;
+  height: 1px;
+  border: 0;
+  border-top: 1px solid #ccc;
+  margin: 1em 0;
+  padding: 0;
+}
+
+/*
+ * Remove the gap between audio, canvas, iframes,
+ * images, videos and the bottom of their containers:
+ * https://github.com/h5bp/html5-boilerplate/issues/440
+ */
+
+audio,
+canvas,
+iframe,
+img,
+svg,
+video {
+  vertical-align: middle;
+}
+
+/*
+ * Remove default fieldset styles.
+ */
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+ * Allow only vertical resizing of textareas.
+ */
+
+textarea {
+  resize: vertical;
+}
+
+/* ==========================================================================
+   Author's custom styles
+   ========================================================================== */
+
+:root {
+  --sfondo: #07070a;
+  --testo: #f4f4f6;
+  --muto: rgba(244, 244, 246, 0.62);
+  --vetro: rgba(255, 255, 255, 0.07);
+  --bordo: rgba(255, 255, 255, 0.14);
+  /* altezza della barra fissa: serve per non finire sotto di lei */
+  --alto-barra: calc(8.5rem + env(safe-area-inset-top));
+}
+
+/* nella scheda "Salvate" la barra e piu bassa (niente avanzamento) */
+body[data-tab="salvate"] { --alto-barra: calc(7rem + env(safe-area-inset-top)); }
+
+html {
+  background: var(--sfondo);
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--sfondo);
+  color: var(--testo);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+/* ---------- Barra fissa in alto ---------- */
+
+.barra {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  box-sizing: border-box;
+  padding: calc(env(safe-area-inset-top) + 0.45rem) 1rem 0.5rem 1.25rem;
+  background: rgba(7, 7, 10, 0.82);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.barra-alto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: -0.2rem;
+}
+
+.marchio { display: flex; align-items: center; gap: 0.7rem; min-width: 0; }
+
+.marchio h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.stato {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: var(--vetro);
+  border: 1px solid var(--bordo);
+  font-size: 0.78rem;
+  color: var(--muto);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.pallino-live {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+  animation: pulsa 2s infinite;
+}
+
+.pallino-live.spento {
+  background: #6b7280;
+  animation: none;
+}
+
+@keyframes pulsa {
+  70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+.ricarica {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--bordo);
+  background: var(--vetro);
+  color: var(--testo);
+  cursor: pointer;
+}
+
+.ricarica:active { transform: scale(0.94); }
+.ricarica:disabled { opacity: 0.7; }
+.ricarica.gira svg { animation: gira 0.9s linear infinite; }
+
+@keyframes gira { to { transform: rotate(360deg); } }
+
+/* ---------- Le due schede: Scopri / Salvate ---------- */
+
+.schede {
+  display: flex;
+  gap: 4px;
+  margin-top: 0.4rem;
+  padding: 3px;
+  border-radius: 16px;
+  background: var(--vetro);
+  border: 1px solid var(--bordo);
+}
+
+.tab {
+  flex: 1;
+  height: 40px;
+  border: 0;
+  border-radius: 13px;
+  background: none;
+  color: var(--muto);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tab[aria-selected="true"] { background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+/* ---------- Avanzamento: barra sottile + "3 di 10" ---------- */
+
+.avanzamento {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  height: 1rem;
+  margin-top: 0.45rem;
+}
+
+body[data-tab="salvate"] .avanzamento { display: none; }
+
+.traccia {
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.riempimento {
+  width: 0;
+  height: 100%;
+  border-radius: 3px;
+  background: #fff;
+  transition: width 0.35s ease;
+}
+
+#avanzTesto {
+  min-width: 3.2rem;
+  text-align: right;
+  font-size: 0.75rem;
+  color: var(--muto);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Scopri: lista a scatti, una repo per schermata ---------- */
+
+#feed {
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+
+#feed::-webkit-scrollbar { display: none; }
+
+.scheda {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--alto-barra) + 0.25rem) 1rem 0.25rem;
+  overflow: hidden;
+}
+
+/* Bagliore sfumato: il colore cambia per ogni repo (--h) */
+.scheda::before,
+.dettaglio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(75% 42% at 50% 20%, hsl(var(--h) 85% 52% / 0.55), transparent 70%),
+    radial-gradient(60% 38% at 85% 95%, hsl(calc(var(--h) + 50) 80% 48% / 0.26), transparent 70%);
+  pointer-events: none;
+}
+
+/* ---------- Card effetto vetro ---------- */
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-radius: 28px;
+  background: var(--vetro);
+  border: 1px solid var(--bordo);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  opacity: 0;
+  transform: translateY(48px) scale(0.96);
+  transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.scheda.visibile .card,
+.dettaglio .card { opacity: 1; transform: none; }
+
+.testa { display: flex; align-items: center; gap: 0.7rem; }
+
+.avatar {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--vetro);
+  border: 1px solid var(--bordo);
+  object-fit: cover;
+}
+
+.autore { flex: 1; min-width: 0; font-size: 0.9rem; line-height: 1.25; color: var(--muto); overflow-wrap: anywhere; }
+
+.posizione {
+  margin-left: auto;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.nome {
+  margin: 0;
+  font-size: clamp(1.9rem, 9vw, 2.6rem);
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.info { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.chip {
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid var(--bordo);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.chip.stelle { color: #fcd34d; font-weight: 650; font-variant-numeric: tabular-nums; }
+.chip-muto { color: var(--muto); }
+
+.cosa { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+
+.cosa-titolo {
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muto);
+}
+
+.descrizione {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: rgba(244, 244, 246, 0.85);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.vedi {
+  padding: 0.4rem 0;
+  border: 0;
+  background: none;
+  color: #a5b4fc;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.azioni { display: flex; flex-direction: column; gap: 0.6rem; }
+.azioni-riga { display: flex; gap: 0.6rem; }
+.azioni-riga .bottone { flex: 1; }
+
+.bottone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  border-radius: 18px;
+  background: #fff;
+  color: #0a0a0f;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bottone:active { transform: scale(0.98); }
+
+.cuore {
+  position: relative;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  border: 1px solid var(--bordo);
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--testo);
+  cursor: pointer;
+}
+
+.cuore svg { fill: none; }
+.cuore.salvata { color: #ff4d6d; background: rgba(255, 77, 109, 0.16); border-color: rgba(255, 77, 109, 0.5); }
+.cuore.salvata svg { fill: currentColor; }
+.cuore.pop svg { animation: pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1); }
+
+.cuore.pop::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 18px;
+  border: 2px solid #ff4d6d;
+  animation: anello 0.55s ease-out forwards;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.6); }
+  50% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+@keyframes anello {
+  from { opacity: 0.9; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.45); }
+}
+
+/* ---------- Messaggi (caricamento, errore, nessuna salvata) ---------- */
+
+.stato-vuoto {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--alto-barra) 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  text-align: center;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: var(--muto);
+}
+
+.stato-vuoto p { margin: 0; max-width: 20rem; }
+
+.riprova {
+  height: 48px;
+  padding: 0 1.8rem;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  color: #0a0a0f;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.riprova:active { transform: scale(0.98); }
+
+/* ---------- Salvate: lista compatta e dettaglio ---------- */
+
+#salvate {
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+#salvate::-webkit-scrollbar { display: none; }
+
+.lista {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: calc(var(--alto-barra) + 0.5rem) 1rem 2rem;
+}
+
+.riga {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  min-height: 68px;
+  box-sizing: border-box;
+  padding: 0.75rem;
+  border-radius: 18px;
+  background: var(--vetro);
+  border: 1px solid var(--bordo);
+  color: var(--testo);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.riga:active { transform: scale(0.99); }
+
+.riga-testo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.2rem; }
+.riga-alto { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+.riga-nome { min-width: 0; font-size: 1.02rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.riga-stelle { flex: none; font-size: 0.82rem; font-weight: 650; color: #fcd34d; font-variant-numeric: tabular-nums; }
+.riga-desc { font-size: 0.88rem; color: var(--muto); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.dettaglio {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(var(--alto-barra) + 0.25rem) 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow: hidden;
+}
+
+.dettaglio > * { position: relative; }
+
+.indietro {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 1rem 0 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--bordo);
+  background: var(--vetro);
+  color: var(--testo);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.togli {
+  height: 52px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 77, 109, 0.5);
+  background: rgba(255, 77, 109, 0.12);
+  color: #ff7a93;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.togli:active { transform: scale(0.98); }
+
+@media (max-width: 360px) {
+  .marchio { gap: 0.4rem; }
+  .marchio h1 { font-size: 1.15rem; }
+  .stato { padding: 0.3rem 0.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; opacity: 1; transform: none; }
+  .pallino-live, .ricarica.gira svg, .cuore.pop svg, .cuore.pop::after { animation: none; }
+  .riempimento, .tab { transition: none; }
+}
+
+/* ==========================================================================
+   Helper classes
+   ========================================================================== */
+
+/*
+ * Hide visually and from screen readers
+ */
+
+.hidden,
+[hidden] {
+  display: none !important;
+}
+
+/*
+ * Hide only visually, but have it available for screen readers:
+ * https://snook.ca/archives/html_and_css/hiding-content-for-accessibility
+ *
+ * 1. For long content, line feeds are not interpreted as spaces and small width
+ *    causes content to wrap 1 word per line:
+ *    https://medium.com/@jessebeach/beware-smushed-off-screen-accessible-text-5952a4c2cbfe
+ */
+
+.visually-hidden {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+  /* 1 */
+}
+
+/*
+ * Extends the .visually-hidden class to allow the element
+ * to be focusable when navigated to via the keyboard:
+ * https://www.drupal.org/node/897638
+ */
+
+.visually-hidden.focusable:active,
+.visually-hidden.focusable:focus {
+  clip: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  position: static;
+  white-space: inherit;
+  width: auto;
+}
+
+/*
+ * Hide visually and from screen readers, but maintain layout
+ */
+
+.invisible {
+  visibility: hidden;
+}
+
+/*
+ * Clearfix: contain floats
+ *
+ * The use of `table` rather than `block` is only necessary if using
+ * `::before` to contain the top-margins of child elements.
+ */
+
+.clearfix::before,
+.clearfix::after {
+  content: "";
+  display: table;
+}
+
+.clearfix::after {
+  clear: both;
+}
+
+/* ==========================================================================
+   EXAMPLE Media Queries for Responsive Design.
+   These examples override the primary ('mobile first') styles.
+   Modify as content requires.
+   ========================================================================== */
+
+@media only screen and (min-width: 35em) {
+  /* Style adjustments for viewports that meet the condition */
+}
+
+@media print,
+  (min-resolution: 1.25dppx),
+  (min-resolution: 120dpi) {
+  /* Style adjustments for high resolution devices */
+}
+
+/* ==========================================================================
+   Print styles.
+   Inlined to avoid the additional HTTP request:
+   https://www.phpied.com/delay-loading-your-print-css/
+   ========================================================================== */
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    background: #fff !important;
+    color: #000 !important;
+    /* Black prints faster */
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  a,
+  a:visited {
+    text-decoration: underline;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+  }
+
+  abbr[title]::after {
+    content: " (" attr(title) ")";
+  }
+
+  /*
+   * Don't show links that are fragment identifiers,
+   * or use the `javascript:` pseudo protocol
+   */
+  a[href^="#"]::after,
+  a[href^="javascript:"]::after {
+    content: "";
+  }
+
+  pre {
+    white-space: pre-wrap !important;
+  }
+
+  pre,
+  blockquote {
+    border: 1px solid #999;
+    page-break-inside: avoid;
+  }
+
+  tr,
+  img {
+    page-break-inside: avoid;
+  }
+
+  p,
+  h2,
+  h3 {
+    orphans: 3;
+    widows: 3;
+  }
+
+  h2,
+  h3 {
+    page-break-after: avoid;
+  }
+}
+
